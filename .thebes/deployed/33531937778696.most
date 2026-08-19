@@ -1,0 +1,23 @@
+// Version: 1.0.0
+type Data__265875254<K, V> = {var count : Nat__58649523; kvs : [var ?(K, V)]};
+type Int__616954475 = Int;
+type Int__895066125 = Int__616954475;
+type Internal__161573640<K, V> =
+  {children : [var ?Node__430031793<K, V>]; data : Data__265875254<K, V>};
+type Leaf__1045638083<K, V> = {data : Data__265875254<K, V>};
+type Nat__58649523 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__430031793<K, V> =
+  {#internal : Internal__161573640<K, V>; #leaf : Leaf__1045638083<K, V>};
+type Note__403959713 =
+  {content : Text; createdAt : Time__30997584; id : Nat; title : Text};
+type Time__1031799312 = Int__895066125;
+type Time__30997584 = Time__1031799312;
+actor {
+  stable var nextNoteId : Nat;
+  stable var notes :
+    {
+      var root : Node__430031793<Nat, Note__403959713>;
+      var size : Nat__58649523
+    }
+};
